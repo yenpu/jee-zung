@@ -40,6 +40,16 @@ const filteredCategories = computed(() => {
   )
 })
 
+// Reset category when type changes if current category is not valid for new type
+watch(() => formData.value.type, (newType) => {
+  if (formData.value.category) {
+    const category = props.categories.find(cat => cat.id === formData.value.category)
+    if (category && category.type !== newType && category.type !== 'both') {
+      formData.value.category = ''
+    }
+  }
+})
+
 const handleSubmit = () => {
   if (!formData.value.category || !formData.value.amount || !formData.value.date) {
     alert('Please fill in all required fields')
